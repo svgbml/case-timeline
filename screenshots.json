@@ -1,0 +1,8 @@
+{
+  "build": "node build.js",
+  "page": "dist/Case-Timeline.html",
+  "dark": true,
+  "shots": [
+    { "name": "overview", "alt": "Een verzonnen inbraak op de tijdlijn, verdeeld per persoon, met onzekere tijden en een persoon die op twee plaatsen tegelijk zou zijn", "height": 850, "steps": [{ "click": "#example" }] }
+  ]
+}

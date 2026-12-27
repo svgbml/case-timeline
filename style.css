@@ -1,0 +1,106 @@
+/* Evidence-marker yellow on top, a white sheet with a black and white scale below. Yellow means: this is what you selected. */
+:root { color-scheme:light dark;
+  --yellow:#ffd21f; --black:#111417; --desk:light-dark(#e3e7ea,#111315); --sheet:light-dark(#fff,#1b1d20); --ink:light-dark(#111417,#eef0f2); --dim:light-dark(#565e66,#a9b1b8);
+  --rule:light-dark(#c3cacf,#41484f); --edge:light-dark(#6f7981,#78828b); --hover:light-dark(#eef1f3,#2a2e33); --bad:light-dark(#b01226,#ff7a85); --focus:light-dark(#0b5cad,#7fc0ff);
+  --fact:light-dark(#1668a8,#4a9be0); --stated:light-dark(#b4540a,#d9772f); --assumed:light-dark(#6b737b,#9aa3ab);
+  --sign:"Franklin Gothic Medium","ITC Franklin Gothic","Libre Franklin","Arial Narrow",Arial,sans-serif }
+:root[data-theme=light] { color-scheme:light }
+:root[data-theme=dark] { color-scheme:dark }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; min-height:100dvh; background:var(--desk); color:var(--ink); font:15px/1.5 "Segoe UI",system-ui,sans-serif }
+h1, h2, h3 { font-family:var(--sign); font-weight:500; line-height:1.15; margin:0; overflow-wrap:anywhere }
+h1 { font-size:1.7rem }
+h2 { font-size:1.25rem }
+h3 { font-size:1.05rem }
+p { margin:0; max-width:70ch }
+ul { margin:0; padding:0; list-style:none }
+a { color:var(--focus) }
+button, .btn, select, input:not([type=checkbox]):not([type=file]), textarea { font:inherit; min-height:40px; padding:.3rem .8rem; border:1px solid var(--edge); border-radius:2px; background:var(--sheet); color:var(--ink) }
+button, .btn, select { cursor:pointer }
+button:hover, .btn:hover { background:var(--hover) }
+button:disabled { color:var(--dim); border-style:dashed; cursor:not-allowed }
+.btn { display:inline-flex; align-items:center }
+.act { background:var(--ink); border-color:var(--ink); color:var(--sheet) }
+.act:hover { background:light-dark(#3a4148,#c9ced2) }
+:focus-visible, .file:focus-within { outline:3px solid var(--focus); outline-offset:2px }
+.row, .bar { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
+.bar { justify-content:space-between; gap:.5rem 1rem }
+.check { display:flex; gap:.5rem; align-items:center; min-height:40px; cursor:pointer }
+.check input { width:1.15rem; height:1.15rem; accent-color:var(--ink) }
+.dim, small { color:var(--dim) }
+small { font-size:.85rem }
+.bad { color:var(--bad); font-weight:600 }
+
+header { background:var(--yellow); color:var(--black); padding:.7rem 1.25rem; display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:center; justify-content:space-between }
+header button, header .btn, header select { background:transparent; border-color:var(--black); color:var(--black) }
+header button:hover, header .btn:hover { background:#ffe373 }
+header select option { background:#fff }
+header button:disabled { color:#5c4c00; border-color:#8a7300 }
+header :focus-visible, header .file:focus-within { outline-color:var(--black) }
+.file { position:relative }
+.file input { position:absolute; opacity:0; width:1px; height:1px }
+#update { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; padding:.6rem 1.25rem; background:var(--sheet); border-bottom:1px solid var(--edge) }
+#update p { flex:1 1 18rem }
+#status { padding:.5rem 1.25rem 0; min-height:2rem; max-width:none; overflow-wrap:anywhere }
+main { padding:.5rem 1.25rem 2rem }
+#start { padding:clamp(1rem,4vw,3rem) 0; display:grid; gap:1.25rem }
+#demo { background:var(--sheet); border-radius:2px; padding:.5rem 0; margin-top:.75rem; min-width:0; overflow:hidden }
+#start h2 { font-size:clamp(2rem,5vw,3.4rem); max-width:24ch }
+#start p { font-size:1.1rem }
+#work { display:grid; gap:1rem }
+#work > .bar { justify-content:flex-start }
+#title { flex:1 1 16rem; min-width:0; font-family:var(--sign); font-size:1.35rem; background:transparent; border-color:transparent transparent var(--edge); padding-inline:.2rem }
+#export { position:relative }
+#export summary { list-style:none }
+#export summary::-webkit-details-marker { display:none }
+#export > div { position:absolute; right:0; z-index:3; display:grid; margin-top:4px; min-width:12rem; background:var(--sheet); border:1px solid var(--edge) }
+#export > div button { border:0; text-align:left }
+#sheet, .cols section { background:var(--sheet); border-radius:2px; padding:.75rem 1rem; min-width:0 }
+#sheet .zoom button { min-width:40px }
+#figure { margin:.5rem -1rem 0; min-height:4rem; touch-action:pan-y; cursor:grab; user-select:none }
+#figure.drag { cursor:grabbing }
+#figure > p { padding:1rem }
+#figure svg, #demo svg { display:block }
+.ev { cursor:pointer; outline:none }
+.ev:hover .hit { stroke:var(--edge) }
+.ev:focus-visible .hit { stroke:var(--focus); stroke-width:3 }
+.cols { display:grid; gap:1rem; align-items:start }
+aside { display:grid; gap:1rem; min-width:0 }
+.scroll { overflow-x:auto; margin-top:.5rem }
+table { border-collapse:collapse; width:100% }
+th, td { text-align:left; vertical-align:top; padding:.45rem .9rem .45rem .4rem; font-weight:400 }
+thead th { font-weight:600; white-space:nowrap }
+tbody tr { border-top:1px solid var(--rule); cursor:pointer }
+tbody tr:hover { background:var(--hover) }
+tbody tr[aria-selected=true] { background:var(--yellow); color:var(--black) }
+td:first-child { min-width:11rem; font-variant-numeric:tabular-nums }
+td button, .link { all:unset; cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px }
+td button:focus-visible, .link:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+.mark { white-space:nowrap }
+.mark::before { content:""; display:inline-block; width:9px; height:9px; margin-right:.45rem; border-radius:50%; border:2px solid var(--c); background:var(--f,transparent) }
+.fact { --c:var(--fact); --f:var(--fact) } .stated { --c:var(--stated) } .assumed { --c:var(--assumed) } .assumed::before { border-style:dashed }
+tr[aria-selected=true] .fact { --c:#1668a8; --f:#1668a8 } tr[aria-selected=true] .stated { --c:#b4540a } tr[aria-selected=true] .assumed { --c:#4a5158 }
+#detail { display:grid; gap:.6rem }
+#detail dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:.15rem .9rem }
+#detail dt { color:var(--dim) }
+#detail dd { margin:0; overflow-wrap:anywhere }
+#detail .when { font-size:1.1rem }
+#detail li + li { margin-top:.15rem }
+#checks li, #sources li { padding:.45rem 0; border-top:1px solid var(--rule); overflow-wrap:anywhere }
+#checks { margin-top:.4rem }
+#sources { margin-top:.5rem }
+#hint { position:fixed; inset:0; z-index:9; display:grid; place-items:center; background:rgba(255,210,31,.95); color:var(--black); font:500 2rem var(--sign); pointer-events:none }
+dialog { border:0; border-top:8px solid var(--yellow); border-radius:2px; padding:1.25rem 1.5rem; width:min(40rem,94vw); color:var(--ink); background:var(--sheet) }
+dialog::backdrop { background:rgba(10,12,14,.6) }
+dialog h3 { margin:1rem 0 .3rem }
+dialog li { margin-top:.35rem }
+dialog > form[method] { margin-top:1rem }
+#eventForm, #sourceForm { display:grid; gap:.75rem }
+#eventForm label, #sourceForm label { display:grid; gap:.2rem; align-content:start; min-width:0 }
+#eventForm input, #eventForm select, textarea, #sourceForm input, #sourceForm select { width:100% }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:.75rem }
+#sourceRemove { margin-left:auto }
+@media (min-width:1000px) { .cols { grid-template-columns:minmax(0,1fr) 22rem } }
+@media (max-width:600px) { header, #status { padding-inline:.75rem } main { padding-inline:.75rem } .theme span { position:absolute; clip-path:inset(50%) } }
+@media print { header, #status, #update, .bar button, .bar label, .zoom, #export, aside { display:none !important } body { background:none } .cols { display:block } }

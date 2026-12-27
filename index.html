@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>Zaaktijdlijn</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-t="app"></h1>
+  <div class="row">
+    <label class="btn file"><span data-t="choose"></span><input type="file" id="files" accept=".json,.csv,.tsv,.txt" multiple></label>
+    <button type="button" id="clear" data-t="clear"></button>
+    <button type="button" id="help" data-t="help"></button>
+    <button type="button" id="lang"></button>
+    <label class="theme"><span data-t="theme"></span> <select id="theme"></select></label>
+  </div>
+</header>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<p id="status" role="status"></p>
+<main>
+  <section id="start">
+    <h2 data-t="startTitle"></h2>
+    <p data-t="startText"></p>
+    <div class="row"><button type="button" id="new" class="act" data-t="newCase"></button><button type="button" id="example" data-t="example"></button></div>
+    <p class="dim" data-t="privacy"></p>
+    <div id="demo" aria-hidden="true"></div>
+  </section>
+  <div id="work" hidden>
+    <div class="bar">
+      <input type="text" id="title" maxlength="300">
+      <button type="button" id="undo" data-t="undo"></button>
+      <details id="export"><summary class="btn" data-t="exportAs"></summary><div>
+        <button type="button" id="png" data-t="png"></button><button type="button" id="svg" data-t="svg"></button><button type="button" id="csv" data-t="csv"></button>
+      </div></details>
+      <button type="button" id="saveCase" class="act" data-t="saveCase"></button>
+    </div>
+    <section id="sheet">
+      <div class="bar">
+        <label><span data-t="group"></span> <select id="group"></select></label>
+        <label class="check"><input type="checkbox" id="shorten" checked><span data-t="shorten"></span></label>
+        <div class="row zoom"><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">+</button><button type="button" id="fit" data-t="fit"></button></div>
+      </div>
+      <div id="figure" tabindex="0" role="group"></div>
+    </section>
+    <div class="cols">
+      <section>
+        <div class="bar"><h2 data-t="events"></h2><button type="button" id="addEvent" class="act" data-t="addEvent"></button></div>
+        <div class="scroll"><table>
+          <thead><tr><th data-t="col_corrected"></th><th data-t="col_title"></th><th data-t="col_who"></th><th data-t="col_where"></th><th data-t="col_source"></th><th data-t="col_status"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+      <aside>
+        <section id="detail" aria-live="polite"></section>
+        <section><h2 data-t="checks"></h2><ul id="checks"></ul></section>
+        <section><div class="bar"><h2 data-t="sources"></h2><button type="button" id="addSource" data-t="addSource"></button></div><ul id="sources"></ul></section>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="hint" hidden data-t="release"></div>
+
+<dialog id="eventBox" aria-labelledby="eventHead"><form id="eventForm" novalidate>
+  <h2 id="eventHead"></h2>
+  <label><span data-t="col_title"></span><input type="text" name="title" maxlength="300" autocomplete="off"></label>
+  <label><span data-t="col_source"></span><select name="source"></select></label>
+  <label><span data-t="when"></span><select name="when"></select></label>
+  <div class="pair"><label><span data-t="col_date"></span><input type="date" name="date"></label><label><span data-t="col_time"></span><input type="text" name="time" maxlength="8" placeholder="22:14" autocomplete="off"></label></div>
+  <div class="pair" id="end"><label><span data-t="col_date2"></span><input type="date" name="date2"></label><label><span data-t="col_time2"></span><input type="text" name="time2" maxlength="8" placeholder="22:30" autocomplete="off"></label></div>
+  <p class="dim"><span data-t="timeHint"></span> <span data-t="timeHere"></span></p>
+  <div class="pair"><label><span data-t="col_margin"></span><input type="text" name="margin" maxlength="8" placeholder="5" autocomplete="off"><small data-t="marginHint"></small></label><label><span data-t="col_status"></span><select name="status"></select></label></div>
+  <div class="pair"><label><span data-t="col_who"></span><input type="text" name="who" maxlength="300" list="whoList" autocomplete="off"><small data-t="whoHint"></small></label><label><span data-t="col_where"></span><input type="text" name="where" maxlength="300" list="whereList" autocomplete="off"></label></div>
+  <label><span data-t="col_note"></span><textarea name="note" rows="2" maxlength="5000"></textarea></label>
+  <p id="eventError" class="bad" role="alert"></p>
+  <div class="row"><button class="act" data-t="save"></button><button type="button" id="eventCancel" data-t="cancel"></button></div>
+</form></dialog>
+<datalist id="whoList"></datalist><datalist id="whereList"></datalist>
+
+<dialog id="sourceBox" aria-labelledby="sourceHead"><form id="sourceForm" novalidate>
+  <h2 id="sourceHead"></h2>
+  <div class="pair"><label><span data-t="name"></span><input type="text" name="name" maxlength="300" autocomplete="off"></label><label><span data-t="type"></span><select name="type"></select></label></div>
+  <div class="pair"><label><span data-t="offset"></span><input type="text" name="offset" maxlength="9" placeholder="7:20" autocomplete="off"><small data-t="offsetHint"></small></label><label><span class="ghost">&nbsp;</span><select name="behind"></select></label></div>
+  <label><span data-t="clockKnown"></span><input type="text" name="margin" maxlength="8" placeholder="0:05" autocomplete="off"></label>
+  <p id="clockPreview" class="dim" aria-live="polite"></p>
+  <label><span data-t="col_note"></span><textarea name="note" rows="2" maxlength="5000"></textarea></label>
+  <p id="sourceError" class="bad" role="alert"></p>
+  <div class="row"><button class="act" data-t="save"></button><button type="button" id="sourceCancel" data-t="cancel"></button><button type="button" id="sourceRemove" data-t="remove"></button></div>
+</form></dialog>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="calc.js"></script>
+<script src="figure.js"></script>
+<script src="example.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
